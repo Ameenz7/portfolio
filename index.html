@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amine Zayani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE: quiet personal one-pager (christianbaun.com) — sections run as a changelog trace (hairline changelog-trace)
+   IDEA: the page reads like release notes of a person: /about, /projects, /contact on one stepping trace
+   PICTURE: round portrait on top, hairline trace with a bead that follows your scroll
+   COLOUR and TYPE: white / near-black, grey; SF Pro (Inter fallback), mono for meta, script signature
+   LAYOUT: 104px label column · 11px dot column · content, 24px gaps; two columns below 36rem */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1c1c);--ink:light-dark(#171717,#ededed);--mute:light-dark(#8a8a8a,#8e8e8e);--line:light-dark(#e3e3e3,#333333);--surf:light-dark(#f2f2f2,#272727);--pri:light-dark(#4f46e5,#8b85ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .15s}
+a:hover{text-decoration-color:currentColor}
+.page{max-width:720px;margin:0 auto;padding:clamp(56px,12vh,112px) 24px 56px;container-type:inline-size}
+.g{display:grid;grid-template-columns:104px 11px minmax(0,1fr);column-gap:24px}
+.g>.c{grid-column:3}
+@container (max-width:36rem){.g{grid-template-columns:11px minmax(0,1fr);column-gap:20px;padding-left:16px}.g>.c{grid-column:2}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+
+<style>
+.head{margin-bottom:40px}
+.av{width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;margin-bottom:18px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line)}
+.avb{display:block;padding:0;margin:0 0 18px;border:0;background:none;border-radius:50%;cursor:zoom-in}
+.avb .av{margin:0}
+.avb:focus-visible{outline:2px solid color-mix(in srgb,var(--ink) 50%,transparent);outline-offset:6px}
+.lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s cubic-bezier(.16,1,.3,1);cursor:zoom-out}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{width:min(320px,78vw);aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 24px 60px -12px rgb(0 0 0/.45);transform:scale(.6) translateY(8px);filter:blur(4px);transition:transform .42s cubic-bezier(.34,1.3,.64,1),filter .3s cubic-bezier(.16,1,.3,1)}
+.lb.open img{transform:none;filter:none}
+.head h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.head .sub{color:var(--mute);font-size:14px;margin-top:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.seg{position:relative;display:flex;flex-wrap:wrap;padding:2px;border-radius:999px;background:var(--surf)}
+.seg .ind{position:absolute;top:2px;left:2px;height:32px;width:0;border-radius:999px;background:var(--bg);box-shadow:0 0 0 1px var(--line);transition:transform .46s cubic-bezier(.34,1.56,.64,1),width .38s ease}
+.seg button{position:relative;font:inherit;font-size:12.5px;font-weight:500;height:32px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer;transition:color .15s}
+.seg button:hover,.seg button[aria-checked=true]{color:var(--ink)}
+.seg button:focus-visible{outline:2px solid color-mix(in srgb,var(--ink) 40%,transparent);outline-offset:1px}
+.cnt{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+  <header class="g head">
+    <div class="c">
+      <button type="button" class="avb" id="avb" aria-label="View photo"><img class="av" src="avatar.jpg" alt="Amine Zayani" width="76" height="76"></button>
+      <h1>Amine Zayani</h1>
+      <div class="sub">Cybersecurity &amp; software engineer</div>
+    </div>
+  </header>
+
+  <div class="g">
+    <div class="c bar">
+      <div class="seg" role="radiogroup" aria-label="Show" id="seg">
+        <span class="ind" id="ind"></span>
+        <button role="radio" data-f="all" aria-checked="true" tabindex="0">All</button>
+        <button role="radio" data-f="about" aria-checked="false" tabindex="-1">About</button>
+        <button role="radio" data-f="security" aria-checked="false" tabindex="-1">Security</button>
+        <button role="radio" data-f="contact" aria-checked="false" tabindex="-1">Contact</button>
+      </div>
+      <span class="sr" id="live" aria-live="polite"></span>
+    </div>
+  </div>
+
+<style>
+.trace{position:relative;list-style:none;margin:0;padding:0}
+.trace>svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.e{position:relative;padding-bottom:48px}
+.e[hidden]{display:none}
+.js .e{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity .56s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1),filter .56s cubic-bezier(.16,1,.3,1)}
+.js .e.in{opacity:1;transform:none;filter:none}
+.when{grid-column:1;text-align:right;font-size:12.5px;line-height:1.4;color:var(--mute);padding-top:1px}
+.when code{display:block;margin-top:4px;font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.8}
+.dot{grid-column:2;grid-row:1;position:relative;z-index:1;width:11px;height:11px;margin-top:4px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .5s}
+.dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ink);opacity:.7;transform:scale(0);transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
+.e.lit .dot{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 70%,transparent)}
+.e.lit .dot::after{transform:scale(1)}
+.body{grid-column:3;grid-row:1}
+.tags{display:flex;gap:6px;margin-bottom:8px}
+.tag{font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px;background:light-dark(#ececec,#242424);color:light-dark(#3d3d3d,#b5b5b5);box-shadow:inset 0 0 0 1px light-dark(#dedede,#303030)}
+.e h2{margin:0 0 6px;font-size:17px;font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.e p{margin:0 0 .8em;font-size:14px;line-height:1.7;color:var(--mute)}
+.e p a{color:var(--ink)}
+@container (max-width:36rem){
+  .when{grid-column:2;grid-row:1;text-align:left;font-size:12px;margin-bottom:8px;display:flex;gap:10px;align-items:baseline}
+  .when code{margin:0;font-size:11px}
+  .dot{grid-column:1}
+  .body{grid-column:2;grid-row:2}
+}
+.mail{display:flex;align-items:center;gap:4px;margin-top:14px;font-size:13.5px}
+.mail a{color:var(--ink);text-decoration:none}
+.cp{position:relative;width:28px;height:28px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;transition:background .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1),box-shadow .2s,transform .2s cubic-bezier(.16,1,.3,1)}
+.cp:hover{background:var(--surf);color:var(--ink)}
+.cp:active{transform:scale(.97)}
+.cp:focus-visible{outline:2px solid color-mix(in srgb,var(--ink) 50%,transparent);outline-offset:2px}
+.cp svg{position:absolute;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:opacity .22s cubic-bezier(.16,1,.3,1),filter .22s cubic-bezier(.16,1,.3,1),transform .38s cubic-bezier(.16,1,.3,1)}
+.cp svg:not(.on){opacity:0;transform:scale(.6);filter:blur(3px)}
+.cp .ok{color:light-dark(#059669,#34d399)}
+.cp .ok path{stroke-dasharray:21;stroke-dashoffset:21}
+.cp[data-state=copied] .ok path{stroke-dashoffset:0;transition:stroke-dashoffset .36s cubic-bezier(.16,1,.3,1) .06s}
+.cp .er{color:light-dark(#dc2626,#f87171)}
+.cp[data-state=error]{background:light-dark(#fef2f2,#2a1616);box-shadow:inset 0 0 0 1px light-dark(#fecaca,#4a2020)}
+.cp.shake{animation:shk .38s}
+@keyframes shk{20%{transform:translateX(-3px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}100%{transform:none}}
+.pills{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 14px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:13.5px;text-decoration:none;color:var(--mute);transition:color .15s}
+.pill:hover{color:var(--ink)}
+.pill svg{width:14px;height:14px;fill:currentColor}
+</style>
+  <ol class="trace" id="trace">
+    <svg id="svg" aria-hidden="true"><path id="base" fill="none" stroke="var(--line)" stroke-width="1"/><path id="lit" fill="none" stroke="var(--ink)" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/><circle id="bead" r="2.5" fill="var(--ink)" opacity="0" style="transition:opacity .2s"/></svg>
+
+    <li class="e g" data-t="about">
+      <div class="when">/about<code>Sousse, TN</code></div>
+      <div class="dot"></div>
+      <div class="body">
+        <div class="tags"><span class="tag">About</span></div>
+        <h2>Hey, I'm Amine</h2>
+        <p>I'm doing a master's in Network &amp; Systems Security. I'm passionate about cybersecurity and building intuitive, secure web and CLI tools. I'm a fast learner who turns ideas into working code, with a focus on delivering clean, reliable solutions on time. Strong team player and self-starter.</p>
+      </div>
+    </li>
+
+    <li class="e g" data-t="security">
+      <div class="when">/projects<code>TypeScript</code></div>
+      <div class="dot"></div>
+      <div class="body">
+        <div class="tags"><span class="tag sec">Security</span></div>
+        <h2><a href="https://github.com/Ameenz7/ScanGuard">ScanGuard</a></h2>
+        <p>A web vulnerability scanner. It runs TCP port scans, checks SSL/TLS setup and ciphers, grades security headers like CSP and HSTS, and flags exposed cloud resources on AWS, Azure and GCP, with every finding scored by severity.</p>
+      </div>
+    </li>
+
+    <li class="e g" data-t="security">
+      <div class="when">/projects<code>Bash</code></div>
+      <div class="dot"></div>
+      <div class="body">
+        <div class="tags"><span class="tag sec">Security</span></div>
+        <h2><a href="https://github.com/Ameenz7/Linux-doctor">linux-doctor</a></h2>
+        <p>A CLI that audits a Linux box for failed services, critical logs, disk and memory pressure, network issues and pending updates. It only suggests fixes and never runs them on its own. More on <a href="https://github.com/Ameenz7">GitHub</a>.</p>
+      </div>
+    </li>
+
+    <li class="e g" data-t="contact">
+      <div class="when">/contact<code>open to talk</code></div>
+      <div class="dot"></div>
+      <div class="body">
+        <div class="tags"><span class="tag">Contact</span></div>
+        <h2>Say hey</h2>
+        <p>Working on something in security or the web? I'm always down to talk about it. Hit me up on <a href="https://www.linkedin.com/in/ameen-zayani-ba83003a2">LinkedIn</a>, check my code on <a href="https://gitlab.com/ameenzayani26">GitLab</a>, or just say hey.</p>
+        <div class="mail">
+          <a href="mailto:zayaniamine39@gmail.com">zayaniamine39@gmail.com</a>
+          <button type="button" class="cp" id="cp" data-state="idle" data-text="zayaniamine39@gmail.com" aria-label="Copy email">
+            <svg class="cpy on" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>
+            <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <svg class="er" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>
+          </button>
+          <span class="sr" role="status" id="cpst"></span>
+        </div>
+        <div class="pills">
+          <a class="pill" href="Amine-Zayani-CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.4L17.6 8H14zM18 20H6V4h6v6h6zM8 13h8v1.6H8zm0 3.2h8v1.6H8z"/></svg>cv</a>
+          <a class="pill" href="https://github.com/Ameenz7"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>github</a>
+          <a class="pill" href="https://gitlab.com/ameenzayani26"><svg viewBox="0 0 24 24"><path d="m23.6 9.6-.03-.09-3.27-8.52a.85.85 0 0 0-1.62.06l-2.2 6.75H7.53L5.32 1.05a.85.85 0 0 0-1.62-.06L.43 9.5l-.03.09a6.07 6.07 0 0 0 2.01 7.01l.01.01.03.02 4.97 3.73 2.46 1.86 1.5 1.13c.36.27.86.27 1.22 0l1.5-1.13 2.46-1.86 5-3.75.01-.01a6.07 6.07 0 0 0 2.02-7z"/></svg>gitlab</a>
+          <a class="pill" href="https://www.linkedin.com/in/ameen-zayani-ba83003a2"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>linkedin</a>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+<style>
+.foot .c{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px;font-size:13px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;font-size:34px;color:var(--ink);line-height:1;transform:rotate(-4deg)}
+</style>
+  <footer class="g foot">
+    <div class="c"><span>© 2026 Amine Zayani · Sousse, TN 🇹🇳</span><span class="sig">Amine Zayani</span></div>
+  </footer>
+
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo of Amine Zayani" aria-hidden="true"><img src="avatar.jpg" alt="Amine Zayani"></div>
+<script>
+{
+const list=document.getElementById('trace'),svg=document.getElementById('svg'),base=document.getElementById('base'),lit=document.getElementById('lit'),bead=document.getElementById('bead');
+const seg=document.getElementById('seg'),ind=document.getElementById('ind'),cnt=document.getElementById('cnt'),live=document.getElementById('live');
+const btns=[...seg.querySelectorAll('button')],entries=[...list.querySelectorAll('.e')];
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+let pts=[],samples=[],total=0,cur=null,last=0,visible=false;
+
+const centre=e=>{const d=e.querySelector('.dot');return{x:e.offsetLeft+d.offsetLeft+5.5,y:e.offsetTop+d.offsetTop+5.5,e}};
+
+function route(){
+  const shown=entries.filter(e=>!e.hidden);
+  pts=shown.map(centre);
+  svg.setAttribute('width',list.offsetWidth);svg.setAttribute('height',list.offsetHeight);
+  if(pts.length<2){base.setAttribute('d','');lit.setAttribute('d','');samples=[];return}
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i],b=pts[i+1],x=a.x,gap=b.y-a.y,run=24;
+    const room=gap-2*run;
+    const step=Math.max(0,Math.min(14,room/4));
+    const h=Math.min(28,Math.max(8,room/3));
+    const t1=a.y+run,t2=b.y-run;
+    if(step<1){d+=` L${x} ${b.y}`;continue}
+    d+=` L${x} ${t1} C${x} ${t1+h/2},${x-step} ${t1+h/2},${x-step} ${t1+h} L${x-step} ${t2-h} C${x-step} ${t2-h/2},${x} ${t2-h/2},${x} ${t2} L${x} ${b.y}`;
+  }
+  base.setAttribute('d',d);lit.setAttribute('d',d);
+  total=lit.getTotalLength();
+  lit.style.strokeDasharray=total;
+  samples=[];
+  for(let l=0;l<=total;l+=3){const p=lit.getPointAtLength(l);samples.push({l,x:p.x,y:p.y})}
+  samples.push({l:total,...(({x,y})=>({x,y}))(lit.getPointAtLength(total))});
+  if(cur===null)cur=pts[0].y;
+  paint();
+}
+function at(y){
+  let lo=0,hi=samples.length-1;
+  while(lo<hi){const m=(lo+hi)>>1;if(samples[m].y<y)lo=m+1;else hi=m}
+  return samples[lo];
+}
+function target(){
+  const r=list.getBoundingClientRect();
+  const y=innerHeight*.55-r.top;
+  return Math.min(pts[pts.length-1].y,Math.max(pts[0].y,y));
+}
+function paint(){
+  if(!samples.length){bead.setAttribute('opacity',0);return}
+  const s=at(cur);
+  lit.style.strokeDashoffset=total-s.l;
+  bead.setAttribute('cx',s.x);bead.setAttribute('cy',s.y);
+  const y0=pts[0].y,yN=pts[pts.length-1].y;
+  bead.setAttribute('opacity',cur>y0+1&&cur<yN-1?1:0);
+  pts.forEach(p=>p.e.classList.toggle('lit',p.y<=cur+.5));
+}
+function frame(t){
+  if(visible&&samples.length){
+    const dt=last?t-last:16,tg=target();
+    cur=mq.matches?tg:cur+(tg-cur)*(1-Math.exp(-dt/120));
+    if(Math.abs(tg-cur)<.05)cur=tg;
+    paint();
+  }
+  last=t;requestAnimationFrame(frame);
+}
+new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:0}).observe(list);
+const ro=new ResizeObserver(route);ro.observe(list);entries.forEach(e=>ro.observe(e));
+if(document.fonts)document.fonts.ready.then(route);
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});
+entries.forEach(e=>mq.matches?e.classList.add('in'):io.observe(e));
+
+function moveInd(){const b=btns.find(b=>b.getAttribute('aria-checked')==='true');ind.style.width=b.offsetWidth+'px';ind.style.transform=`translate(${b.offsetLeft-2}px,${b.offsetTop-2}px)`}
+function pick(b,focus){
+  btns.forEach(x=>{const on=x===b;x.setAttribute('aria-checked',on);x.tabIndex=on?0:-1});
+  if(focus)b.focus();
+  const f=b.dataset.f;
+  entries.forEach(e=>{e.hidden=f!=='all'&&e.dataset.t!==f;if(!e.hidden)e.classList.add('in')});
+  const n=entries.filter(e=>!e.hidden).length,txt=n+(n===1?' section':' sections');
+  live.textContent=txt;
+  moveInd();cur=null;route();
+}
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b)});
+seg.addEventListener('keydown',e=>{
+  const i=btns.findIndex(b=>b.getAttribute('aria-checked')==='true');
+  const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+  if(!k)return;e.preventDefault();pick(btns[(i+k+btns.length)%btns.length],true);
+});
+new ResizeObserver(moveInd).observe(seg);
+moveInd();route();requestAnimationFrame(frame);
+}
+
+{
+const b=document.getElementById('cp'),st=document.getElementById('cpst'),mq=matchMedia('(prefers-reduced-motion: reduce)');
+const icons={idle:b.querySelector('.cpy'),copied:b.querySelector('.ok'),error:b.querySelector('.er')};
+const labels={idle:'Copy email',copied:'Copied',error:'Failed'};
+let t;
+const set=s=>{b.dataset.state=s;for(const k in icons)icons[k].classList.toggle('on',k===s);st.textContent=s==='idle'?'':labels[s];clearTimeout(t);if(s!=='idle')t=setTimeout(()=>set('idle'),2000)};
+const fallback=x=>{const a=document.createElement('textarea');a.value=x;a.readOnly=true;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok};
+b.addEventListener('click',async()=>{
+  const x=b.dataset.text;set('copied');
+  try{await navigator.clipboard.writeText(x)}
+  catch(e){if(!fallback(x)){set('error');if(!mq.matches){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}}
+});
+}
+
+{
+const b=document.getElementById('avb'),lb=document.getElementById('lb');
+const open=()=>{lb.classList.add('open');lb.setAttribute('aria-hidden','false');lb.tabIndex=-1;lb.focus()};
+const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');b.focus()};
+b.addEventListener('click',open);lb.addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+}
+</script>
+</body>
+</html>
