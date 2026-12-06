@@ -200,7 +200,7 @@ function route(){
   const shown=entries.filter(e=>!e.hidden);
   pts=shown.map(centre);
   svg.setAttribute('width',list.offsetWidth);svg.setAttribute('height',list.offsetHeight);
-  if(pts.length<2){base.setAttribute('d','');lit.setAttribute('d','');samples=[];return}
+  if(pts.length<2){base.setAttribute('d','');lit.setAttribute('d','');samples=[];bead.setAttribute('opacity',0);pts.forEach(p=>p.e.classList.add('lit'));return}
   let d=`M${pts[0].x} ${pts[0].y}`;
   for(let i=0;i<pts.length-1;i++){
     const a=pts[i],b=pts[i+1],x=a.x,gap=b.y-a.y,run=24;
